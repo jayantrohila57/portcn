@@ -63,7 +63,7 @@ The published package also contains a limited macOS listener adapter for `list`,
 
 ## Sequential execution and acceptance gates
 
-The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not release commitments. Phase 00 is **in progress**, pending PR checks, integration and explicit owner review. Its target architecture pairs a deterministic discovery engine with a model- and provider-independent AI reasoning harness; the harness is not implemented. Phase 01 has existing stabilization work in progress; phases 02–08 are **not started as phases**, although reusable pieces already exist. Do not start a later phase until the current phase meets its criteria and receives owner review. Before starting, reconcile code and issue state, prerequisites and measurable acceptance; split work into existing or appropriately scoped issues. Before completion, record implementation and issue evidence, automated tests, real-world behavior, documentation, security, performance, CI and owner review. A merge alone is insufficient. Preserve existing macOS behavior; defer Windows (#141) and standalone distribution until Linux completion.
+The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not release commitments. Phase 00 is **complete** on `dev`: owner-approved and integrated in PR #232, with the documented one-time CI exception and outstanding macOS validation. Its target architecture pairs a deterministic discovery engine with a model- and provider-independent AI reasoning harness; the harness is not implemented. Phase 01 has existing stabilization work in progress; phases 02–08 are **not started as phases**, although reusable pieces already exist. Do not start a later phase until the current phase meets its criteria and receives owner review. Before starting, reconcile code and issue state, prerequisites and measurable acceptance; split work into existing or appropriately scoped issues. Before completion, record implementation and issue evidence, automated tests, real-world behavior, documentation, security, performance, CI and owner review. A merge alone is insufficient. Preserve existing macOS behavior; defer Windows (#141) and standalone distribution until Linux completion.
 
 **Common definition of done for every phase:** all phase capabilities and issue acceptance criteria have traceable evidence; automated regression and relevant real-world, partial-visibility and failure-path checks pass or documented environment gaps are resolved; documentation and supported interface compatibility are verified; privacy, least privilege, bounded resource use and measured performance are reviewed; required CI passes and the owner reviews the outcome. Phase-specific criteria below add to this gate. Existing issues remain authoritative; mapping does not close, change or duplicate them.
 
@@ -75,7 +75,7 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 - **Testing and validation:** Apply the common gate, including focused automated and realistic Linux fixtures for each criterion, documented limitations, and required CI.
 - **Security and performance:** Apply the common gate; retain read-only defaults, bounded collection and explicit visibility limits.
 - **Definition of done:** All criteria above and the common gate, including owner review.
-- **Status:** In progress; owner review pending.
+- **Status:** Complete on `dev` (PR #232, squash commit `d55a0b5`); owner approved the vision on 2026-12-02. GitHub Actions was unavailable; the owner authorized a one-time exception after local validation. The original ruleset was restored and verified. GitHub-hosted CI and macOS `lsof` validation remain outstanding; see PR #232.
 - **Exclusions:** No implementation expansion.
 
 ### Phase 01 — Foundation Stabilization
@@ -88,6 +88,12 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 - **Definition of done:** All criteria above and the common gate, including owner review.
 - **Status:** In progress; existing work requires verification.
 - **Exclusions:** No new discovery features; #211 and #212 remain later work.
+
+#### Phase 01 starting inventory (2026-12-02 IST)
+
+Baseline: `dev` at `d55a0b5`; published `v0.7.0` remains distinct from unreleased integration. [#220](https://github.com/jayantrohila57/portcn/issues/220) remains open with all ten acceptance items unchecked. The older evidence table below is a starting inventory, not completion evidence. PRs #224, #228, #229 and #230 are integrated fixes; #226 remains open until its complete fixture and output acceptance is verified. #227 remains open for bounded Git lookup and measurement. #213 remains open for relationship and documentation reconciliation; preserve its dependencies and distinguish future #211 and #212 work.
+
+Work in order: (1) reconcile each registered command, provider, contract, test, runtime prerequisite and visibility limit against #220; (2) verify ownership and role regression cases and resolve #226, then measure and address #227 with worktree and freshness checks; (3) reconcile provider relationships and #213; (4) exercise CLI, JSON, MCP and terminal failure/partial paths and the privacy, performance, packaging and platform matrices; (5) reconcile docs, issue evidence and owner review. Record exact commands, environments, results and unavailable checks. The GitHub Actions incident and the missing macOS validation from #232 are explicit carry-forward items, not successful CI evidence. No Phase 02 harness implementation is authorized by this inventory.
 
 ### Phase 02 — Application Identity
 
