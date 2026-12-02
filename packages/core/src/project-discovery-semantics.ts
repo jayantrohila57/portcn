@@ -79,6 +79,7 @@ export function classifyProcessRole(input: ProcessClassificationInput): {
   const comm = (input.comm ?? '').toLowerCase();
   const base = (input.executable?.split('/').pop() ?? comm).toLowerCase();
   const cmd = (input.cmdline ?? '').toLowerCase();
+  const isNode = base === 'node' || base === 'nodejs';
   const scoped =
     Boolean(input.applicationScope?.startsWith('apps/')) || Boolean(input.applicationScope?.startsWith('packages/'));
 
@@ -103,7 +104,7 @@ export function classifyProcessRole(input: ProcessClassificationInput): {
       evidence: ['No direct project listener establishes the role of this nginx process.'],
     };
   }
-  if (comm === 'node_repl' || cmd.includes(' node_repl') || cmd.endsWith('repl')) {
+  if (comm === 'node_repl' && (isNode || !input.executable)) {
     return { processRole: 'development-tooling', evidence: ['Process name indicates an interactive Node REPL.'] };
   }
   if (comm === 'biome' || base === 'biome' || cmd.includes(' biome ')) {
@@ -115,7 +116,6 @@ export function classifyProcessRole(input: ProcessClassificationInput): {
   if (isSupportingExecutable(input.executable, input.comm)) {
     return { processRole: 'shell', evidence: ['Process name matches a known shell or terminal multiplexer.'] };
   }
-  const isNode = comm === 'node' || comm.startsWith('node') || base === 'node';
   if (isNode) {
     if (
       scoped &&

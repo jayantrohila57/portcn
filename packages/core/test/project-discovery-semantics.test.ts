@@ -75,6 +75,39 @@ describe('project discovery semantics', () => {
     ).toBe('unknown');
   });
 
+  it('does not infer Node roles from unrelated repl arguments or executable prefixes', () => {
+    const base = {
+      applicationScope: 'apps/api',
+      checkoutMatch: 'matching' as const,
+      projectListenerBindings: 1,
+    };
+    expect(
+      classifyProcessRole({ ...base, comm: 'backup', executable: '/usr/bin/backup', cmdline: 'backup repl' })
+        .processRole,
+    ).toBe('unknown');
+    expect(
+      classifyProcessRole({ ...base, comm: 'node-helper', executable: '/usr/bin/node-helper', cmdline: 'node-helper' })
+        .processRole,
+    ).toBe('unknown');
+    expect(
+      classifyProcessRole({ ...base, comm: 'node', executable: '/usr/bin/node-helper', cmdline: 'node-helper' })
+        .processRole,
+    ).toBe('unknown');
+    expect(
+      classifyProcessRole({
+        ...base,
+        comm: 'backup',
+        executable: '/usr/bin/node',
+        cmdline: 'node backup.js repl',
+        projectListenerBindings: 0,
+      }).processRole,
+    ).toBe('unknown');
+    expect(
+      classifyProcessRole({ ...base, comm: 'node-MainThread', executable: '/usr/bin/node', cmdline: 'node server.js' })
+        .processRole,
+    ).toBe('application-server');
+  });
+
   it('treats Next.js under apps/docs as application server when listening', () => {
     const next = classifyProjectProcess({
       comm: 'node',
