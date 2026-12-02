@@ -2,7 +2,7 @@
 
 **Your ports. Under control.**
 
-An open-source, developer-first CLI for understanding local development services. Portcn is Linux-first, starting with Ubuntu.
+**Portcn — Runtime intelligence for developers and AI agents.** The long-term [product vision](PRODUCT-VISION.md) is a local-first platform; today Portcn is a Linux-first CLI for understanding local development services, starting with Ubuntu.
 
 ## Current release
 

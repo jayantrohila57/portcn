@@ -22,6 +22,9 @@ test('allows documentation and release-excluded maintenance PRs to leave the rel
   const files = [
     'apps/docs/content/docs/releases/index.mdx',
     'PRODUCT-ROADMAP.md',
+    'PRODUCT-VISION.md',
+    'apps/docs/app/(home)/page.tsx',
+    'apps/docs/app/layout.tsx',
     'RELEASE-MANAGEMENT-PLAN.md',
     'scripts/changelog-policy.cjs',
     'scripts/changelog.test.mjs',

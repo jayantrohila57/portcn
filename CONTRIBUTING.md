@@ -1,6 +1,6 @@
 # Contributing to portcn
 
-Thanks for helping improve Portcn. The published `v0.6.0` CLI is a read-only, Linux-first local service inspection tool. Process termination and service lifecycle management are not implemented.
+Thanks for helping improve Portcn. The published `v0.7.0` CLI is a read-only, Linux-first local service inspection tool. Process termination and service lifecycle management are not implemented.
 
 ## Requirements and setup
 
@@ -9,7 +9,7 @@ Thanks for helping improve Portcn. The published `v0.6.0` CLI is a read-only, Li
 - Docker Engine with the Compose plugin (optional, for packaged CLI image checks)
 - Linux is the initial target for future CLI functionality; the docs app can be developed on supported Node.js platforms.
 
-The capability summary and ordered Linux-first plan are in [`PRODUCT-ROADMAP.md`](PRODUCT-ROADMAP.md); GitHub issue acceptance criteria and status labels are authoritative. Complete the repository reconciliation and have the owner review the updated roadmap before starting another product feature. Preserve the current limited macOS listener implementation without expanding it. Defer Windows and further standalone distribution work until the Linux product is complete.
+The canonical [product vision](PRODUCT-VISION.md) governs scope; material changes require owner approval. Complete one roadmap phase at a time, with evidence and owner review before the next. The capability summary and ordered Linux-first plan are in [`PRODUCT-ROADMAP.md`](PRODUCT-ROADMAP.md); GitHub issue acceptance criteria and status labels are authoritative. Complete the repository reconciliation and have the owner review the updated roadmap before starting another product feature. Preserve the current limited macOS listener implementation without expanding it. Defer Windows and further standalone distribution work until the Linux product is complete.
 
 ```sh
 git clone https://github.com/jayantrohila57/portcn.git
