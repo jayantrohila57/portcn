@@ -122,6 +122,9 @@ function isReleaseExcludedMaintenance(files) {
         (file === 'package.json' ||
           file === 'pnpm-workspace.yaml' ||
           file === 'AGENTS.md' ||
+          file === 'PRODUCT-VISION.md' ||
+          file === 'apps/docs/app/(home)/page.tsx' ||
+          file === 'apps/docs/app/layout.tsx' ||
           architectureContractFiles.has(file) ||
           file.startsWith('.github/') ||
           file.startsWith('.agents/') ||

@@ -9,6 +9,10 @@ Issue #180 defines the shared contract before additional discovery providers are
 
 This is an architecture baseline, not a claim that the current CLI uses a unified service model. Existing command implementations and their version 1 JSON shapes remain intact. No provider is added or migrated by this decision.
 
+## Relationship to the planned reasoning harness
+
+These deterministic contracts are reusable evidence for the planned model- and provider-independent reasoning harness. The future harness can expose bounded, redacted evidence and targeted investigation through MCP for external agents or optional local Ollama models; it should validate structured classification output, retain evidence references and confidence, manage context, and revalidate cached classifications against current identity and evidence. AI hypotheses must remain separate from verified observations. Discovery and existing interfaces must continue without AI, and untrusted provider output must not authorize actions. This target does not imply the harness or Ollama integration exists today; the [roadmap](https://github.com/jayantrohila57/portcn/blob/dev/PRODUCT-ROADMAP.md) starts its foundations in Phase 02 after prerequisite gates.
+
 ## Existing implementation audit
 
 | Capability | Current implementation | Existing boundary |
