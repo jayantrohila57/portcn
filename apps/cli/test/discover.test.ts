@@ -1,15 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 const executable = fileURLToPath(new URL('../dist/index.js', import.meta.url));
 
 describe('discover snapshot CLI', () => {
-  beforeAll(() => {
-    const build = spawnSync('pnpm', ['--filter', 'portcn', 'build'], { encoding: 'utf8' });
-    expect(build.status, build.stderr).toBe(0);
-  });
-
   it.skipIf(process.platform !== 'linux')(
     'exits cleanly when --json output is truncated by head',
     () => {

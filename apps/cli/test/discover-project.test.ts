@@ -113,6 +113,18 @@ describe('discover project (Linux)', () => {
     expect(result.unresolved.some((item) => item.includes('4000') && item.includes('postgres'))).toBe(true);
     expect(result.listenerInventory.unrelated.count).toBe(0);
     expect(result.listenerInventory.unknownOwnership.count).toBe(2);
+    expect(result.listenerInventory.unknownOwnership.bindings.map((binding) => binding.port).sort()).toEqual([
+      3702, 8080,
+    ]);
+    expect(result.listenerInventory.ambiguous.count).toBe(1);
+    expect(result.listenerInventory.ambiguous.bindings[0]).toMatchObject({
+      port: 4000,
+      association: 'mixed-ownership',
+      ownerPids: [999, 3182],
+    });
+    expect(result.summary.projectListenerBindings).toBe(2);
+    expect(result.summary.ambiguousProjectListeners).toBe(1);
+    expect(result.summary.unknownOwnershipListeners).toBe(2);
     expect(result.unresolved.some((item) => item.includes('8080'))).toBe(false);
     expect(result.applications.length).toBe(result.summary.applicationGroups);
     expect(result.schemaVersion).toBe(1);

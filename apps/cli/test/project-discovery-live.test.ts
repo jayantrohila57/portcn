@@ -51,14 +51,19 @@ describe.skipIf(!enabled)('live project discovery', () => {
         return result.stdout;
       };
       const json = JSON.parse(run('--json')) as {
-        projectDiscovery: { runtimes: Array<{ pid: number; processRole: string; ports: Array<{ port: number }> }> };
+        projectDiscovery: {
+          summary: { projectListenerBindings: number };
+          runtimes: Array<{ pid: number; processRole: string; ports: Array<{ port: number }> }>;
+        };
       };
       const runtime = json.projectDiscovery.runtimes.find((item) => item.pid === listener.pid);
       expect(runtime?.processRole).toBe('application-server');
       expect(runtime?.ports.map((item) => item.port)).toContain(port);
+      expect(json.projectDiscovery.summary.projectListenerBindings).toBe(1);
       for (const output of [run(), run('--verbose')]) {
         expect(output).toContain(`PID ${listener.pid}`);
         expect(output).toContain(String(port));
+        expect(output).toContain('1 project binding(s).');
       }
     } finally {
       if (child && child.exitCode === null && child.signalCode === null) {
