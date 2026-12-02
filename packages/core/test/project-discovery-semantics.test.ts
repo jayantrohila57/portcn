@@ -108,6 +108,32 @@ describe('project discovery semantics', () => {
     ).toBe('application-server');
   });
 
+  it.each([
+    ['REPL', 'node_repl', '/usr/bin/node', 'node', 0, 'development-tooling'],
+    ['Next server', 'node', '/usr/bin/node', 'node next dev', 1, 'application-server'],
+    ['nginx with listener', 'nginx', '/usr/sbin/nginx', 'nginx', 1, 'application-server'],
+    ['nginx without listener', 'nginx', '/usr/sbin/nginx', 'nginx', 0, 'unknown'],
+    ['Turbo', 'turbo', '/usr/bin/turbo', 'turbo run build', 0, 'task-orchestrator'],
+    ['shell', 'bash', '/usr/bin/bash', 'bash', 0, 'shell'],
+    ['editor', 'code', '/usr/bin/code', 'code', 0, 'editor'],
+    ['Biome', 'biome', '/usr/bin/biome', 'biome check', 0, 'development-tooling'],
+    ['ambiguous Node', 'node', '/usr/bin/node', 'node', 0, 'unknown'],
+  ] as const)(
+    'classifies %s without conflating listener state and role',
+    (_label, comm, executable, cmdline, projectListenerBindings, expected) => {
+      const result = classifyProjectProcess({
+        comm,
+        executable,
+        cmdline,
+        projectListenerBindings,
+        applicationScope: 'apps/web',
+        checkoutMatch: 'matching',
+      });
+      expect(result.processRole).toBe(expected);
+      expect(result.runtimeState).toBe(projectListenerBindings ? 'listening' : 'running');
+    },
+  );
+
   it('treats Next.js under apps/docs as application server when listening', () => {
     const next = classifyProjectProcess({
       comm: 'node',

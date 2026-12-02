@@ -129,6 +129,8 @@ function isReleaseExcludedMaintenance(files) {
           file.startsWith('.github/') ||
           file.startsWith('.agents/') ||
           file.startsWith('scripts/') ||
+          file.startsWith('apps/cli/test/') ||
+          file.startsWith('packages/core/test/') ||
           /^apps\/docs\/content\/docs\/.*\.mdx$/.test(file) ||
           /^apps\/docs\/content\/docs\/.*\/_meta\.json$/.test(file) ||
           /(?:^|\/)(?:AGENTS\.md|CONTRIBUTING\.md|PRODUCT-ROADMAP\.md|README\.md|RELEASE-[^/]+\.md|[^/]+\.mdx)$/.test(

@@ -36,6 +36,8 @@ For Fumadocs-only work, use `pnpm dev`; the docs app runs at `http://localhost:3
 
 Task PRs may come from contributor forks, but must use the approved branch pattern, target `dev`, and pass the same Conventional Commit, changelog, documentation, and validation checks. The `main-to-dev-sync` branch targets `dev`. The only PR routes to `main` are a same-repository `dev` promotion and a verified Release Please PR created by `github-actions[bot]` from the configured release branch. CI validates actual base/head repositories and branches, Conventional PR titles and commit headers, plus bot identity; titles do not grant a route exception. Branch policy runs on PR events only; pushes to `dev` and `main` still run full validation.
 
+Test-only changes under `apps/cli/test` and `packages/core/test` are release-excluded and leave the user-facing changelog unchanged; a product behavior change still requires its applicable entry.
+
 ## Checks
 
 ```sh
