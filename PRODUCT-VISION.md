@@ -1,6 +1,6 @@
 # Portcn product vision
 
-**Portcn — Runtime intelligence for developers and AI agents.**
+**Portcn — AI-native runtime intelligence for developers and AI agents.**
 
 ## Vision and mission
 
@@ -17,6 +17,19 @@ The product should eventually answer: What is running and why? Which application
 - Read-only discovery by default, least privilege, privacy and security by default. Do not collect secrets or inspect traffic payloads by default.
 - Deterministic, structured, explainable output with explicit confidence, uncertainty and visibility limits.
 - Backward compatibility for supported interfaces; modular, extensible discovery providers.
+
+## Target architecture: discovery engine and reasoning harness
+
+This is the intended architecture, not an implemented harness. Two complementary layers preserve a clear trust boundary:
+
+1. **Deterministic discovery engine** collects, normalizes, correlates and verifies operating-system evidence within visible permissions and namespaces. Its core functions without AI or any model provider; existing CLI, JSON and MCP interfaces remain usable independently.
+2. **AI reasoning harness** exposes structured evidence and targeted investigation tools to external coding agents through MCP. It supports iterative investigation, classification workflows, context management, evidence references, confidence, structured output validation and guardrails. Agents can request further bounded, read-only observations and revise a conclusion when evidence changes.
+
+The harness is model-independent, provider-independent and local-first. External agents can use it with their own models; optional local models through Ollama are a future integration, not a requirement for discovery or an implemented capability. No model or network service is required for the deterministic core.
+
+System observations, configured declarations, deterministic correlations and AI-generated hypotheses or classifications remain separately labeled. Reasoning must cite relevant evidence, state confidence and uncertainty, and never turn a model response into a verified system fact without deterministic verification. Conflicting, stale, missing or inaccessible evidence remains visible. Schema validation checks the structure of model output; it does not establish truth.
+
+Investigation tools must enforce scope, time, resource and output bounds, least privilege and redaction before evidence leaves its trust boundary. Treat process data and tool output as untrusted; they cannot override instructions or authorize actions. Context management should minimize sensitive data. Classification caching must record evidence references, scope, freshness and model or workflow provenance; revalidate against current evidence and identity before reuse, and invalidate or mark stale when evidence changes. Cache hits are not proof of current state. These safeguards do not authorize lifecycle mutations, secret collection or traffic payload inspection.
 
 ## Target domain model
 

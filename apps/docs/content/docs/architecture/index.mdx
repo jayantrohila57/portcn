@@ -7,6 +7,12 @@ description: Portcn workspace responsibilities, dependency direction, and curren
 
 The [product vision](https://github.com/jayantrohila57/portcn/blob/dev/PRODUCT-VISION.md) describes a future application-centric, evidence-backed runtime model. Identity, role, execution environment, supervisor, transport and confidence remain separate dimensions; configured, observed, inferred, unknown and unavailable information must not be conflated. The [phased roadmap](https://github.com/jayantrohila57/portcn/blob/dev/PRODUCT-ROADMAP.md) sets the implementation gates. The architecture below describes current implementation, not completion of that target.
 
+## Planned AI-native architecture
+
+The target has two complementary layers. A deterministic discovery engine collects, normalizes, correlates and verifies visible system evidence and remains useful without AI. A model- and provider-independent reasoning harness exposes structured evidence and bounded investigation tools through MCP to external coding agents; optional local Ollama models are a future choice. The harness, local model integration and associated workflows are not implemented by this decision.
+
+The harness should support iterative investigation, context management, classification and confidence with evidence references. AI hypotheses remain distinct from observed facts and deterministic verification; schema validation alone cannot prove truth. Redact sensitive data, treat tool output as untrusted, enforce scope and execution limits, and revalidate cached classifications against current identity, evidence and freshness. No model output grants permission for lifecycle actions. See the [product vision](https://github.com/jayantrohila57/portcn/blob/dev/PRODUCT-VISION.md) for the canonical boundary and the roadmap for phased acceptance.
+
 ## Workspace layout
 
 <Files>

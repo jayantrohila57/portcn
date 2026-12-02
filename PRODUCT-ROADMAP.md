@@ -63,7 +63,7 @@ The published package also contains a limited macOS listener adapter for `list`,
 
 ## Sequential execution and acceptance gates
 
-The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not release commitments. Phase 00 is **in progress**, pending PR checks, integration and explicit owner review. Phase 01 has existing stabilization work in progress; phases 02–08 are **not started as phases**, although reusable pieces already exist. Do not start a later phase until the current phase meets its criteria and receives owner review. Before starting, reconcile code and issue state, prerequisites and measurable acceptance; split work into existing or appropriately scoped issues. Before completion, record implementation and issue evidence, automated tests, real-world behavior, documentation, security, performance, CI and owner review. A merge alone is insufficient. Preserve existing macOS behavior; defer Windows (#141) and standalone distribution until Linux completion.
+The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not release commitments. Phase 00 is **in progress**, pending PR checks, integration and explicit owner review. Its target architecture pairs a deterministic discovery engine with a model- and provider-independent AI reasoning harness; the harness is not implemented. Phase 01 has existing stabilization work in progress; phases 02–08 are **not started as phases**, although reusable pieces already exist. Do not start a later phase until the current phase meets its criteria and receives owner review. Before starting, reconcile code and issue state, prerequisites and measurable acceptance; split work into existing or appropriately scoped issues. Before completion, record implementation and issue evidence, automated tests, real-world behavior, documentation, security, performance, CI and owner review. A merge alone is insufficient. Preserve existing macOS behavior; defer Windows (#141) and standalone distribution until Linux completion.
 
 **Common definition of done for every phase:** all phase capabilities and issue acceptance criteria have traceable evidence; automated regression and relevant real-world, partial-visibility and failure-path checks pass or documented environment gaps are resolved; documentation and supported interface compatibility are verified; privacy, least privilege, bounded resource use and measured performance are reviewed; required CI passes and the owner reviews the outcome. Phase-specific criteria below add to this gate. Existing issues remain authoritative; mapping does not close, change or duplicate them.
 
@@ -93,7 +93,7 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 
 - **Objective and scope:** Identify and classify applications using independent evidence.
 - **Prerequisites, reusable implementation and issues:** Phase 01; existing project/process attribution and core identities; #211.
-- **Required capabilities and measurable acceptance:** Separate application, instance, role, package, supervisor and checkout; validate ambiguous desktop, browser and IDE cases and container checkout evidence; retain unknowns.
+- **Required capabilities and measurable acceptance:** Separate application, instance, role, package, supervisor and checkout; validate ambiguous desktop, browser and IDE cases and container checkout evidence; retain unknowns. Establish harness foundations alongside identity: evidence references, bounded MCP investigation, context management, structured classification output validation, confidence and separate AI hypotheses. Test iterative follow-up, redaction, cache provenance, identity/freshness revalidation and invalidation; deterministic discovery must work without AI.
 - **Testing and validation:** Apply the common gate, including focused automated and realistic Linux fixtures for each criterion, documented limitations, and required CI.
 - **Security and performance:** Apply the common gate; retain read-only defaults, bounded collection and explicit visibility limits.
 - **Definition of done:** All criteria above and the common gate, including owner review.
@@ -104,7 +104,7 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 
 - **Objective and scope:** Discover accessible sockets, namespaces and local communication.
 - **Prerequisites, reusable implementation and issues:** Phase 02; existing listener, container mapping and scope providers; #212.
-- **Required capabilities and measurable acceptance:** Cover TCP, UDP, Unix and stdio metadata, multiple owners, PID reuse, per-socket namespace and remote scope; distinguish mappings from listeners and peers from dependencies.
+- **Required capabilities and measurable acceptance:** Cover TCP, UDP, Unix and stdio metadata, multiple owners, PID reuse, per-socket namespace and remote scope; distinguish mappings from listeners and peers from dependencies. Extend bounded harness investigation and evidence references to these scopes; test redaction and cache revalidation when socket or process identity changes.
 - **Testing and validation:** Apply the common gate, including focused automated and realistic Linux fixtures for each criterion, documented limitations, and required CI.
 - **Security and performance:** Apply the common gate; retain read-only defaults, bounded collection and explicit visibility limits.
 - **Definition of done:** All criteria above and the common gate, including owner review.
@@ -115,7 +115,7 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 
 - **Objective and scope:** Identify AI applications, agents, inference servers and MCP integrations.
 - **Prerequisites, reusable implementation and issues:** Phase 03; existing opt-in agent evidence and read-only MCP server; #105, #106, #116.
-- **Required capabilities and measurable acceptance:** Distinguish configured, running and verified sessions and AI, LSP and gRPC roles; cover HTTPS, Unix and stdio transports with evidence.
+- **Required capabilities and measurable acceptance:** Distinguish configured, running and verified sessions and AI, LSP and gRPC roles; cover HTTPS, Unix and stdio transports with evidence. Extend classification workflows for external agents and optional local Ollama models without coupling discovery to a model or provider; validate structured results, cited evidence and uncertainty.
 - **Testing and validation:** Apply the common gate, including focused automated and realistic Linux fixtures for each criterion, documented limitations, and required CI.
 - **Security and performance:** Apply the common gate; retain read-only defaults, bounded collection and explicit visibility limits.
 - **Definition of done:** All criteria above and the common gate, including owner review.
@@ -126,7 +126,7 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 
 - **Objective and scope:** Connect applications, projects, processes, services and infrastructure.
 - **Prerequisites, reusable implementation and issues:** Phase 04; existing #180 contracts and #186 snapshot; #213.
-- **Required capabilities and measurable acceptance:** Represent scoped edges with evidence, confidence, freshness and uncertainty; verify project-to-process, socket, service and container cases and observed peers.
+- **Required capabilities and measurable acceptance:** Represent scoped edges with evidence, confidence, freshness and uncertainty; verify project-to-process, socket, service and container cases and observed peers. Expose bounded graph investigation to the harness and keep AI-proposed edges distinct until deterministic evidence verifies them.
 - **Testing and validation:** Apply the common gate, including focused automated and realistic Linux fixtures for each criterion, documented limitations, and required CI.
 - **Security and performance:** Apply the common gate; retain read-only defaults, bounded collection and explicit visibility limits.
 - **Definition of done:** All criteria above and the common gate, including owner review.
@@ -137,7 +137,7 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 
 - **Objective and scope:** Provide coherent CLI, TUI, JSON and MCP experiences.
 - **Prerequisites, reusable implementation and issues:** Phase 05; existing port workflows, dashboard and versioned JSON/MCP.
-- **Required capabilities and measurable acceptance:** Exercise application and project workflows, explanations and conflicts; preserve supported contracts; validate accessibility, docs and user feedback.
+- **Required capabilities and measurable acceptance:** Exercise application and project workflows, explanations and conflicts; preserve supported contracts; validate accessibility, docs and user feedback. Exercise external-agent MCP workflows, iterative context handling and provider-independent structured outputs, including model-unavailable operation.
 - **Testing and validation:** Apply the common gate, including focused automated and realistic Linux fixtures for each criterion, documented limitations, and required CI.
 - **Security and performance:** Apply the common gate; retain read-only defaults, bounded collection and explicit visibility limits.
 - **Definition of done:** All criteria above and the common gate, including owner review.
@@ -148,7 +148,7 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 
 - **Objective and scope:** Add bounded diagnostics, metrics, history and change detection.
 - **Prerequisites, reusable implementation and issues:** Phase 06; existing readiness and connection checks; #110, #112, #113, #115, #117.
-- **Required capabilities and measurable acceptance:** Define and measure budgets; verify opt-in collection, retention, redaction, meaningful diffs and diagnostic evidence.
+- **Required capabilities and measurable acceptance:** Define and measure budgets; verify opt-in collection, retention, redaction, meaningful diffs and diagnostic evidence. Extend harness context and cache revalidation to changes; distinguish model explanations from observed changes and verify bounded tool execution.
 - **Testing and validation:** Apply the common gate, including focused automated and realistic Linux fixtures for each criterion, documented limitations, and required CI.
 - **Security and performance:** Apply the common gate; retain read-only defaults, bounded collection and explicit visibility limits.
 - **Definition of done:** All criteria above and the common gate, including owner review.
@@ -159,7 +159,7 @@ The [vision](PRODUCT-VISION.md) is canonical. Phases are dependency ordered, not
 
 - **Objective and scope:** Design approved lifecycle operations and achieve Linux maturity.
 - **Prerequisites, reusable implementation and issues:** Phase 07; #144 and existing release/security policies.
-- **Required capabilities and measurable acceptance:** Obtain separate owner approval for mutation; verify previews, identity revalidation, protected services, scoped permissions, failure recovery and Linux release acceptance.
+- **Required capabilities and measurable acceptance:** Obtain separate owner approval for mutation; verify previews, identity revalidation, protected services, scoped permissions, failure recovery and Linux release acceptance. Verify that AI recommendations cannot authorize operations, and test guardrails and deterministic operation without a model.
 - **Testing and validation:** Apply the common gate, including focused automated and realistic Linux fixtures for each criterion, documented limitations, and required CI.
 - **Security and performance:** Apply the common gate; retain read-only defaults, bounded collection and explicit visibility limits.
 - **Definition of done:** All criteria above and the common gate, including owner review.
