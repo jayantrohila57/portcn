@@ -28,6 +28,8 @@ test('allows documentation and release-excluded maintenance PRs to leave the rel
     'RELEASE-MANAGEMENT-PLAN.md',
     'scripts/changelog-policy.cjs',
     'scripts/changelog.test.mjs',
+    'apps/cli/test/project-discovery-live.test.ts',
+    'packages/core/test/project-discovery-semantics.test.ts',
   ];
   assert.equal(
     validate(base, base, 'docs(release): record verified lifecycle status', 'docs/release-status', undefined, files)
