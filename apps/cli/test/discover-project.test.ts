@@ -101,6 +101,7 @@ describe('discover project (Linux)', () => {
       listPids: () => [3182, 3220],
       readStartTime: (pid) => startTimes.get(pid) ?? null,
       readComm: (pid) => (pid === 3220 ? 'bash' : 'node'),
+      readCmdline: (pid) => (pid === 3220 ? 'bash' : 'node server.js'),
       inspectProject: (pid) => projectContext(pid, pid === 3220 ? '/work/acme/apps/jobs' : '/work/acme/apps/web'),
       hostname: () => 'host-linux',
       now: () => new Date('2026-11-27T04:45:00.000Z'),
@@ -244,6 +245,7 @@ describe('discover project (Linux)', () => {
         return reads === 1 ? '100' : '101';
       },
       readComm: () => 'node',
+      readCmdline: () => 'node server.js',
       inspectProject: (pid) => projectContext(pid, '/work/acme/apps/web'),
     });
     expect(result.runtimes).toHaveLength(0);

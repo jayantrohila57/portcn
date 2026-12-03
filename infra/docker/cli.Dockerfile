@@ -13,9 +13,13 @@ RUN apt-get update \
 FROM pnpm-base AS cli-builder
 
 WORKDIR /workspace
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/cli/package.json apps/cli/package.json
+COPY apps/docs/package.json apps/docs/package.json
+COPY packages/core/package.json packages/core/package.json
+RUN --mount=type=cache,id=portcn-pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --filter portcn... --store-dir /pnpm/store
 COPY . .
 
-RUN pnpm install --frozen-lockfile --filter portcn...
 RUN pnpm --filter @portcn/core build \
   && pnpm --filter portcn build \
   && mkdir -p /artifact
@@ -43,8 +47,11 @@ FROM pnpm-base AS monorepo-test
 
 WORKDIR /workspace
 RUN git config --global --add safe.directory /workspace
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/cli/package.json apps/cli/package.json
+COPY apps/docs/package.json apps/docs/package.json
+COPY packages/core/package.json packages/core/package.json
+RUN --mount=type=cache,id=portcn-pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir /pnpm/store
 COPY . .
-
-RUN pnpm install --frozen-lockfile
 
 CMD ["sh", "-lc", "pnpm branch-policy:check && pnpm lint && pnpm format:check && pnpm check-types && pnpm test && pnpm build && pnpm package:check && pnpm boundaries:check && pnpm release:check && pnpm docs:check && if [ -n \"$PR_BASE_SHA\" ] && [ -n \"$PR_HEAD_SHA\" ]; then pnpm exec commitlint --from \"$PR_BASE_SHA\" --to \"$PR_HEAD_SHA\"; fi"]
