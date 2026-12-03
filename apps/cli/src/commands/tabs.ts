@@ -31,6 +31,7 @@ export function formatServiceDashboardView(
   selected: number,
   palette: boolean,
   width: number,
+  searching = false,
 ): string {
   const frameWidth = Math.max(40, width);
   const framed = (text: string) => `| ${fitTerminalText(text, Math.max(0, frameWidth - 4))} |`;
@@ -96,14 +97,16 @@ export function formatServiceDashboardView(
     ...(compact ? [] : [divider]),
     framed('PORTCN  DISCOVERED SERVICES'),
     ...(compact ? [] : [divider]),
-    framed('Tabs: 1:ALL  2:TCP  3:UDP  4:WITH PROCESS  [5:SERVICES]'),
+    framed(
+      frameWidth < 78 ? '1:ALL 2:TCP 3:UDP 4:PROC [5:SVC]' : 'Tabs: 1:ALL  2:TCP  3:UDP  4:WITH PROCESS  [5:SERVICES]',
+    ),
     ...(compact ? [] : [divider]),
     table,
     ...(compact ? [] : [divider]),
     ...detailLines.map(framed),
     ...(compact ? [] : [divider]),
     ...(paletteLine ? [framed(paletteLine), ...(compact ? [] : [divider])] : []),
-    framed(`Page ${currentPage + 1}/${pageCount} | ${filtered.length} services | / search | j/k move | q quit`),
+    framed(dashboardFooter(currentPage, pageCount, filtered.length, query, searching, frameWidth)),
     ...(compact ? [] : [divider]),
   ].join('\n');
 }
@@ -212,6 +215,7 @@ export function formatTabView(
   terminalWidth = process.stdout.columns ?? 100,
   projectContext: ProjectContext | null = null,
   servicesAvailable = false,
+  searching = false,
 ): string {
   const labels: Record<DashboardTab, string> = {
     all: 'ALL',
@@ -223,9 +227,20 @@ export function formatTabView(
   const width = Math.max(40, terminalWidth);
   const divider = `+${'-'.repeat(Math.max(1, width - 2))}+`;
   const framed = (text: string) => `| ${fitTerminalText(text, Math.max(0, width - 4))} |`;
+  const shortLabels: Record<DashboardTab, string> = {
+    all: 'ALL',
+    tcp: 'TCP',
+    udp: 'UDP',
+    process: 'PROC',
+    services: 'SVC',
+  };
   const tabs = [...PORT_TABS, ...(servicesAvailable ? (['services'] as const) : [])]
-    .map((name, index) => `${name === tab ? '[' : ' '} ${index + 1}:${labels[name]} ${name === tab ? ']' : ' '}`)
-    .join('  ');
+    .map((name, index) =>
+      name === tab
+        ? `[${index + 1}:${width < 78 ? shortLabels[name] : labels[name]}]`
+        : `${index + 1}:${width < 78 ? shortLabels[name] : labels[name]}`,
+    )
+    .join(' ');
   const filtered = sortPorts(searchPorts(filterPorts(ports, tab), query), sort);
   const compact = terminalHeight <= 16;
   const pageSize = dashboardPageSize(terminalHeight, palette);
@@ -253,29 +268,42 @@ export function formatTabView(
   if (compact) {
     return [
       framed('PORTCN  LISTENING PORTS'),
-      framed(`Tabs: ${tabs}`),
+      framed(width < 78 ? tabs : `Tabs: ${tabs}`),
       table,
       ...detailLines.map(framed),
       ...(paletteLine ? [framed(paletteLine)] : []),
-      framed(`Page ${currentPage + 1}/${pageCount} | ${filtered.length} records | / search | j/k move | q quit`),
+      framed(dashboardFooter(currentPage, pageCount, filtered.length, query, searching, width)),
     ].join('\n');
   }
   return [
     divider,
     framed('PORTCN  LISTENING PORTS'),
     ...(!compact ? [divider] : []),
-    framed(`Tabs: ${tabs}`),
+    framed(width < 78 ? tabs : `Tabs: ${tabs}`),
     divider,
     table,
     divider,
     ...detailLines.map(framed),
     divider,
     ...(paletteLine ? [framed(paletteLine), divider] : []),
-    framed(
-      `Page ${currentPage + 1}/${pageCount}  |  ${filtered.length} records  |  / search  |  s sort:${sort}  |  j/k select  |  n/p page  |  q quit`,
-    ),
+    framed(dashboardFooter(currentPage, pageCount, filtered.length, query, searching, width, sort)),
     divider,
   ].join('\n');
+}
+
+function dashboardFooter(
+  page: number,
+  pages: number,
+  count: number,
+  query: string,
+  searching: boolean,
+  width: number,
+  sort?: PortSort,
+): string {
+  if (searching) return `Search: ${query}_ | Enter done | Esc clear`;
+  if (query) return `${count} items | Filter: ${query} | / edit`;
+  if (width < 78) return `${page + 1}/${pages} ${count} items | / find | j/k | q`;
+  return `Page ${page + 1}/${pages} | ${count} items | / search${sort ? ` | s sort:${sort}` : ''} | j/k select | n/p page | q quit`;
 }
 
 export function stableColumnWidths(ports: ListeningPort[], terminalWidth = process.stdout.columns ?? 100): number[] {
@@ -387,6 +415,7 @@ export async function runTabbedList(
             selected,
             palette,
             process.stdout.columns ?? 100,
+            searching,
           )
         : formatTabView(
             currentPorts,
@@ -401,6 +430,7 @@ export async function runTabbedList(
             process.stdout.columns ?? 100,
             contextFor(selectedService),
             currentServices.length > 0,
+            searching,
           );
     process.stdout.write(`\u001b[2J\u001b[3J\u001b[H\u001b[?25l${view}\n`);
   };
