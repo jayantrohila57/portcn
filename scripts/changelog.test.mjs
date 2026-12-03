@@ -183,3 +183,9 @@ test('permits a canonical history migration only when published versions remain'
     false,
   );
 });
+
+test('allows build configuration maintenance without a product changelog entry', () => {
+  const files = ['apps/cli/package.json', 'packages/core/package.json', 'turbo.json', 'infra/docker/cli.Dockerfile'];
+  assert.equal(validate(base, base, 'ci: streamline validation', 'ci/validation', undefined, files).allowed, true);
+  assert.equal(validate(base, base, 'feat: change product', 'feat/product', undefined, files).allowed, false);
+});

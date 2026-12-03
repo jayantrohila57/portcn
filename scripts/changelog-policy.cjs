@@ -113,13 +113,17 @@ function isDocumentationOnly(files) {
   );
 }
 
-function isReleaseExcludedMaintenance(files) {
+function isReleaseExcludedMaintenance(files, title) {
   return (
     files.length > 0 &&
     files.every(
       (file) =>
         file !== 'CHANGELOG.md' &&
-        (file === 'package.json' ||
+        ((/^(?:ci|build|chore)(?:\([^)]*\))?: /.test(title) &&
+          ['apps/cli/package.json', 'packages/core/package.json', 'turbo.json', 'infra/docker/cli.Dockerfile'].includes(
+            file,
+          )) ||
+          file === 'package.json' ||
           file === 'pnpm-workspace.yaml' ||
           file === 'AGENTS.md' ||
           file === 'PRODUCT-VISION.md' ||
@@ -142,7 +146,7 @@ function isReleaseExcludedMaintenance(files) {
 
 function validate(base, head, title, branch, issue, files = []) {
   if (base === head && isDocumentationOnly(files)) return { allowed: true };
-  if (isReleaseExcludedMaintenance(files))
+  if (isReleaseExcludedMaintenance(files, title))
     return head === base
       ? { allowed: true }
       : { allowed: false, reason: 'Release-excluded maintenance PRs must leave CHANGELOG.md unchanged.' };
