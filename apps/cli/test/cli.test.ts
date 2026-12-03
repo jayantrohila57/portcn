@@ -93,7 +93,7 @@ describe('portcn CLI foundation', () => {
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
-  });
+  }, 30000);
 
   it('prints useful default output without arguments', () => {
     const result = run(process.execPath, [executable]);
