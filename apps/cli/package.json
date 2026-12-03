@@ -28,7 +28,7 @@
     "build": "tsup",
     "check-types": "tsc --noEmit",
     "lint": "biome check .",
-    "test": "pnpm --filter @portcn/core build && pnpm build && vitest run"
+    "test": "vitest run"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",
