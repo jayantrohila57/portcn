@@ -18,6 +18,8 @@ All notable changes to Portcn are documented here. Dates use India Standard Time
 
 ### Fixed
 
+- clarify dashboard navigation and search <!-- task:fix/dashboard-presentation -->
+
 - require node evidence for process roles ([#226](https://github.com/jayantrohila57/portcn/issues/226)) <!-- task:fix/project-role-evidence -->
 
 - classify project roles and listeners from ownership evidence ([#226](https://github.com/jayantrohila57/portcn/issues/226)) <!-- task:fix/project-role-ownership -->

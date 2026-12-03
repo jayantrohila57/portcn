@@ -52,7 +52,7 @@ At a narrow size, retain identity and selection before secondary metadata. Hide 
 +--------------------------------------+
 ```
 
-Keep headers and row geometry stable between tabs. Show a compact empty state, distinguish permission-limited or unavailable evidence in text, and retain the last good snapshot when refresh fails. Update contextual details as selection changes; never solve density by dropping data from JSON.
+Narrow layouts abbreviate tab names and prioritize search, selection, and quit controls. The footer shows the active search query while editing and after applying it. Keep headers and row geometry stable between tabs. Show a compact empty state, distinguish permission-limited or unavailable evidence in text, and retain the last good snapshot when refresh fails. Update contextual details as selection changes; never solve density by dropping data from JSON.
 
 ## Semantic theme and accessibility
 
@@ -77,7 +77,7 @@ Measure strings in terminal cells, not JavaScript string length. Keep grapheme c
 | Key | Current dashboard behavior |
 | --- | --- |
 | `1`–`5`, `Tab` | Select a resource tab; `5` opens unified services on Linux and `Tab` advances to the next tab |
-| `/` | Enter search mode |
+| `/` | Enter search mode; the footer shows the query and editing controls |
 | `j`/`k`, arrows | Move the selected row |
 | `Enter` | Finish search; selected details update immediately |
 | `Esc` | Cancel search or close the palette |
