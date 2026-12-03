@@ -15,11 +15,13 @@
       "cache": false
     },
     "test": {
-      "dependsOn": ["^test"]
+      "dependsOn": ["build", "^test"],
+      "cache": false
     },
     "dev": {
       "cache": false,
       "persistent": true
     }
-  }
+  },
+  "globalDependencies": ["CHANGELOG.md", "scripts/changelog-policy.cjs"]
 }

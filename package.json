@@ -11,7 +11,7 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "check-types": "turbo run check-types",
-    "test": "pnpm -r --if-present run test",
+    "test": "turbo run test",
     "branch-policy:check": "node scripts/check-branch-policy.mjs",
     "boundaries:check": "node scripts/check-workspace-boundaries.mjs",
     "release:check": "node scripts/check-package-versions.mjs",
@@ -26,7 +26,9 @@
     "docker:commitlint": "docker compose -p portcn-dev -f infra/docker/compose.yaml --profile hooks run --build --rm commitlint pnpm exec commitlint --edit",
     "docker:clean": "docker compose -p portcn-dev -f infra/docker/compose.yaml --profile cli --profile test --profile hooks down --rmi local --volumes --remove-orphans",
     "prepare": "husky",
-    "lifecycle:test": "node --test scripts/lifecycle.test.mjs scripts/merge-strategy.test.cjs scripts/release-preview.test.mjs scripts/changelog.test.mjs scripts/generate-release-notes.test.mjs scripts/release-publication.test.mjs scripts/release-drafts.test.mjs scripts/whats-new.test.mjs scripts/prepare-promotion.test.mjs scripts/publish-workflow.test.mjs scripts/workflow-validation.test.mjs scripts/check-commit-messages.test.mjs"
+    "lifecycle:test": "node --test scripts/lifecycle.test.mjs scripts/merge-strategy.test.cjs scripts/release-preview.test.mjs scripts/changelog.test.mjs scripts/generate-release-notes.test.mjs scripts/release-publication.test.mjs scripts/release-drafts.test.mjs scripts/whats-new.test.mjs scripts/prepare-promotion.test.mjs scripts/publish-workflow.test.mjs scripts/workflow-validation.test.mjs scripts/check-commit-messages.test.mjs scripts/validate-affected.test.mjs",
+    "validate:affected": "node scripts/validate-affected.mjs",
+    "docker:cli:run": "docker compose -p portcn-dev -f infra/docker/compose.yaml --profile cli run --no-build --rm cli"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,cjs,mjs,json,jsonc,css,md,graphql}": "biome check --write"

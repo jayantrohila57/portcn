@@ -38,6 +38,10 @@ pnpm release:check
 pnpm docs:check
 ```
 
+For a quicker local check while iterating, run `pnpm validate:affected` against `origin/dev` (or pass another Git base). It checks selected packages when the changed paths are known, and falls back to full validation for shared or uncertain changes. This is supplementary; the pre-commit hook and CI still run the full suite.
+
+`pnpm docker:cli:run` runs an already-built CLI image without rebuilding it. Run `pnpm docker:cli` when the image needs to reflect source changes.
+
 `pnpm docs:check` checks documentation links and CLI reference consistency; `pnpm build` compiles MDX as part of the Fumadocs production build. Before each commit, Git hooks run the full workspace checks and validate the commit message with pnpm. GitHub Actions runs its checks independently without Docker.
 
 <Callout title="Docs are part of the change" type="info">
