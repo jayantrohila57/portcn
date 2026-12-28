@@ -104,7 +104,6 @@ Release Please calculates SemVer from Conventional Commits and opens a release p
 
 MIT. See [LICENSE](LICENSE).
 
-
 ## Project completion
 
 **MVP: 100% (4/4)** · **Overall: 11% (1/9 vision phases)** — milestone-based estimate, 2026-12-28.
