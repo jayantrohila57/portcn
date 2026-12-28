@@ -103,3 +103,11 @@ Release Please calculates SemVer from Conventional Commits and opens a release p
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Project completion
+
+**MVP: 100% (4/4)** · **Overall: 11% (1/9 vision phases)** — milestone-based estimate, 2026-12-28.
+
+MVP refers to the current published v0.7.0 Linux-first read-only CLI baseline: listener diagnosis, saved service and endpoint workflows, container/provider inventory, and availability/MCP tools are shipped. Overall refers to the broader vision rather than the previous issue-count roadmap: [PRODUCT-ROADMAP.md](PRODUCT-ROADMAP.md) documents Phase 00 complete, Phase 01 stabilization in progress, and Phases 02–08 not started as phases. Reusable code and unreleased dev work do not count as completed phases. No process-control capability is claimed.
+
+Milestones are equally weighted; this is an evidence-based scope snapshot, not a time estimate or certification of untested functionality.
