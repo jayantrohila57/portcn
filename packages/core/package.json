@@ -18,7 +18,7 @@
     "build": "tsup",
     "check-types": "tsc --noEmit",
     "lint": "biome check .",
-    "test": "pnpm build && vitest run"
+    "test": "vitest run"
   },
   "devDependencies": {
     "tsup": "^8.5.1",

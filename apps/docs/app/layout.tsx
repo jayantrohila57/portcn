@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: '%s | portcn',
   },
   description:
-    'An open-source, developer-first CLI for discovering, inspecting, monitoring, and managing application ports and local services.',
+    'Runtime intelligence for developers and AI agents, starting with a read-only Linux-first CLI for local ports and services.',
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {

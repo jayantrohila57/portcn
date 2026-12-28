@@ -54,6 +54,17 @@ describe('interactive port tabs', () => {
     expect(formatTabView(ports, 'all', 0, 24, '', 'port', 1)).toContain('Bind: UDP 0.0.0.0:5353');
   });
 
+  it('keeps narrow navigation and search state visible', () => {
+    const narrow = formatTabView(ports, 'process', 0, 24, '', 'port', 0, null, false, 40, null, true);
+    expect(narrow).toContain('[4:PROC] 5:SVC');
+    expect(narrow).toContain('/ find | j/k | q');
+    const search = formatTabView(ports, 'all', 0, 24, 'node', 'port', 0, null, false, 40, null, true, true);
+    expect(search).toContain('Search: node_');
+    expect(search).toContain('Enter done');
+    const filtered = formatTabView(ports, 'all', 0, 24, 'node', 'port', 0, null, false, 40);
+    expect(filtered).toContain('Filter: node');
+  });
+
   it('renders project context evidence for the selected listener', () => {
     const project: ProjectContext = {
       status: 'identified',
@@ -153,7 +164,7 @@ describe('interactive port tabs', () => {
     expect(clampSelection(4, 3)).toBe(2);
     expect(pageCountFor(0, 5)).toBe(1);
     expect(pageCountFor(11, 5)).toBe(3);
-    expect(formatTabView(ports, 'all', 0, 24, 'not-found', 'port', 50)).toContain('Page 1/1  |  0 records');
+    expect(formatTabView(ports, 'all', 0, 24, 'not-found', 'port', 50)).toContain('0 items | Filter: not-found');
   });
 
   it('highlights the selected row with a stable row index', () => {

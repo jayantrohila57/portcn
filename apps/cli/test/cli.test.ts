@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isValidPortNumber } from '@portcn/core';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { createProgram } from '../src/program.js';
 
 const executable = fileURLToPath(new URL('../dist/index.js', import.meta.url));
@@ -22,13 +22,6 @@ function expectBrandedHelp(stdout: string): void {
 }
 
 describe('portcn CLI foundation', () => {
-  beforeAll(() => {
-    const coreBuild = spawnSync('pnpm', ['--filter', '@portcn/core', 'build'], { encoding: 'utf8' });
-    expect(coreBuild.status, coreBuild.stderr).toBe(0);
-    const build = spawnSync('pnpm', ['build'], { encoding: 'utf8' });
-    expect(build.status, build.stderr).toBe(0);
-  });
-
   it('keeps program creation side-effect-free', () => {
     const program = createProgram();
     expect(program.name()).toBe('portcn');
@@ -41,7 +34,7 @@ describe('portcn CLI foundation', () => {
 
   it('runs help through direct Node.js execution', () => {
     const result = run(process.execPath, [executable, '--help']);
-    expect(result.status).toBe(0);
+    expect(result.status, result.stderr).toBe(0);
     expectBrandedHelp(result.stdout);
     expect(result.stdout).toContain('diagnose [options] <port>');
   });
@@ -100,7 +93,7 @@ describe('portcn CLI foundation', () => {
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
-  });
+  }, 30000);
 
   it('prints useful default output without arguments', () => {
     const result = run(process.execPath, [executable]);

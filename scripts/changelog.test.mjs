@@ -22,9 +22,14 @@ test('allows documentation and release-excluded maintenance PRs to leave the rel
   const files = [
     'apps/docs/content/docs/releases/index.mdx',
     'PRODUCT-ROADMAP.md',
+    'PRODUCT-VISION.md',
+    'apps/docs/app/(home)/page.tsx',
+    'apps/docs/app/layout.tsx',
     'RELEASE-MANAGEMENT-PLAN.md',
     'scripts/changelog-policy.cjs',
     'scripts/changelog.test.mjs',
+    'apps/cli/test/project-discovery-live.test.ts',
+    'packages/core/test/project-discovery-semantics.test.ts',
   ];
   assert.equal(
     validate(base, base, 'docs(release): record verified lifecycle status', 'docs/release-status', undefined, files)
@@ -177,4 +182,10 @@ test('permits a canonical history migration only when published versions remain'
       .allowed,
     false,
   );
+});
+
+test('allows build configuration maintenance without a product changelog entry', () => {
+  const files = ['apps/cli/package.json', 'packages/core/package.json', 'turbo.json', 'infra/docker/cli.Dockerfile'];
+  assert.equal(validate(base, base, 'ci: streamline validation', 'ci/validation', undefined, files).allowed, true);
+  assert.equal(validate(base, base, 'feat: change product', 'feat/product', undefined, files).allowed, false);
 });

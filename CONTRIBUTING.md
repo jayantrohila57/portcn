@@ -1,6 +1,6 @@
 # Contributing to portcn
 
-Thanks for helping improve Portcn. The published `v0.6.0` CLI is a read-only, Linux-first local service inspection tool. Process termination and service lifecycle management are not implemented.
+Thanks for helping improve Portcn. The published `v0.7.0` CLI is a read-only, Linux-first local service inspection tool. Process termination and service lifecycle management are not implemented.
 
 ## Requirements and setup
 
@@ -9,7 +9,7 @@ Thanks for helping improve Portcn. The published `v0.6.0` CLI is a read-only, Li
 - Docker Engine with the Compose plugin (optional, for packaged CLI image checks)
 - Linux is the initial target for future CLI functionality; the docs app can be developed on supported Node.js platforms.
 
-The capability summary and ordered Linux-first plan are in [`PRODUCT-ROADMAP.md`](PRODUCT-ROADMAP.md); GitHub issue acceptance criteria and status labels are authoritative. Complete the repository reconciliation and have the owner review the updated roadmap before starting another product feature. Preserve the current limited macOS listener implementation without expanding it. Defer Windows and further standalone distribution work until the Linux product is complete.
+The canonical [product vision](PRODUCT-VISION.md) governs scope; material changes require owner approval. Complete one roadmap phase at a time, with evidence and owner review before the next. The capability summary and ordered Linux-first plan are in [`PRODUCT-ROADMAP.md`](PRODUCT-ROADMAP.md); GitHub issue acceptance criteria and status labels are authoritative. Complete the repository reconciliation and have the owner review the updated roadmap before starting another product feature. Preserve the current limited macOS listener implementation without expanding it. Defer Windows and further standalone distribution work until the Linux product is complete.
 
 ```sh
 git clone https://github.com/jayantrohila57/portcn.git
@@ -35,6 +35,8 @@ For Fumadocs-only work, use `pnpm dev`; the docs app runs at `http://localhost:3
 6. Report current branch, status, checks, PR target, and remaining steps.
 
 Task PRs may come from contributor forks, but must use the approved branch pattern, target `dev`, and pass the same Conventional Commit, changelog, documentation, and validation checks. The `main-to-dev-sync` branch targets `dev`. The only PR routes to `main` are a same-repository `dev` promotion and a verified Release Please PR created by `github-actions[bot]` from the configured release branch. CI validates actual base/head repositories and branches, Conventional PR titles and commit headers, plus bot identity; titles do not grant a route exception. Branch policy runs on PR events only; pushes to `dev` and `main` still run full validation.
+
+Test-only changes under `apps/cli/test` and `packages/core/test` are release-excluded and leave the user-facing changelog unchanged; a product behavior change still requires its applicable entry.
 
 ## Checks
 
